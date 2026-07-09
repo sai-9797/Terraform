@@ -123,10 +123,10 @@ resource "null_resource" "remote_sql_exec" {
     destination = "/tmp/init.sql"
   }
 
- provisioner "remote-exec" {
-  inline = [
-    "sudo yum update -y",
-    "sudo yum install -y mysql",
+   provisioner "remote-exec" {
+   inline = [
+    "sudo dnf update -y",
+    "sudo dnf install -y mariadb105",
     "mysql --version",
 
     "mysql -h ${aws_db_instance.name.address} -u admin -p'Saikrish1234' < /tmp/init.sql"
