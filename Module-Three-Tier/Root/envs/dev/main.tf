@@ -29,8 +29,8 @@ vpc_id            = module.vpc.vpc_id
 module "frontend-ec2" {
 source = "../../modules/frontend/ec2"
 aws_region = "us-east-1"
-ami = "ami-00ca32bbc84273381"
-instance_type = "t2.micro"
+ami = "ami-01edba92f9036f76e"
+instance_type = "t3.micro"
 key_name = "us-east-1"
 subnet_id = module.vpc.public_subnets[0]
 security_group_id = module.vpc.bastion_sg_id
@@ -43,8 +43,8 @@ security_group_id = module.vpc.bastion_sg_id
 module "backend-ec2" {
 source = "../../modules/backend/ec2"
 aws_region = "us-east-1"
-ami = "ami-00ca32bbc84273381"
-instance_type = "t2.micro"
+ami = "ami-01edba92f9036f76e"
+instance_type = "t3.micro"
 key_name = "us-east-1"
 subnet_id = module.vpc.public_subnets[0]
 security_group_id = module.vpc.bastion_sg_id
@@ -56,8 +56,8 @@ security_group_id = module.vpc.bastion_sg_id
 module "bastion" {
 source = "../../modules/bastion"
 aws_region = "us-east-1"
-ami = "ami-00ca32bbc84273381"
-instance_type = "t2.micro"
+ami = "ami-01edba92f9036f76e"
+instance_type = "t3.micro"
 key_name = "us-east-1"
 subnet_id = module.vpc.public_subnets[0]
 security_group_id = module.vpc.bastion_sg_id
